@@ -2,6 +2,7 @@ import { Router } from "express";
 import { authUserMiddleware } from "../middlewares/authMiddleware.js";
 import { blockController } from "../controllers/blockController.js";
 import { blockLimiter } from "../middlewares/rateLimiter.js";
+import { restrictGuest } from "../middlewares/restrictGuest.js";
 
 const router = Router();
 
@@ -10,6 +11,7 @@ router.post(
   "/:blockedId",
   authUserMiddleware,
   blockLimiter,
+  restrictGuest,
   blockController.toggleBlock,
 );
 
